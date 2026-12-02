@@ -4,7 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../core/widget/screen_helper.dart';
 import '../../abouts/screen/about_screen.dart';
-import '../../apply/screen/apply_screen.dart';
+import '../../auth/screen/register_screen.dart';
 import '../../batch/screen/batch_screen.dart';
 import '../../footer/screen/footer_screen.dart';
 import '../../home/screen/home_screen.dart';
@@ -35,7 +35,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     AboutScreen(),
     PracticeOverviewScreen(),
     BatchScreen(),
-    ApplyScreen(),
+    RegisterScreen(),
   ];
 
   /// SCROLL TO TOP
