@@ -7,4 +7,8 @@ class ApiUrls {
   static String staffProfileDetail(int id) => "staff/profile/$id/";
   static const String reviewList = "ratting/reviews/list/";
 
+  static const String landingList = "pages/landing/list/";
+  static const String aboutList = "pages/abouts/list/";
+
+
 }
