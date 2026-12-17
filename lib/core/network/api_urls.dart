@@ -10,5 +10,9 @@ class ApiUrls {
   static const String landingList = "pages/landing/list/";
   static const String aboutList = "pages/abouts/list/";
 
+  static const String bannerList = "pages/banner/";
+  static const String beneftsList = "pages/benefts/";
+  static const String categoryList = "pages/category/";
+  static const String courseList = "pages/course/";
 
 }

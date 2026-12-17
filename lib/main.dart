@@ -1,55 +1,50 @@
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:visibility_detector/visibility_detector.dart';
+import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'core/utils/app_binding.dart';
-import 'features/auth/screen/splash_screen.dart';
-import 'features/dashboard/screen/dashboard_screen.dart';
-import 'firebase_options.dart';
+import 'core/utils/app_color.dart';
+import 'features/main/screen/main_screen.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-
-  VisibilityDetectorController.instance.updateInterval =
-  const Duration(seconds: 2);
-
+void main() {
   runApp(const MyApp());
 }
 
-class MyApp extends StatefulWidget {
+class MyApp extends StatelessWidget {
   const MyApp({super.key});
-
-  @override
-  State<MyApp> createState() => _MyAppState();
-}
-
-class _MyAppState extends State<MyApp> {
-  bool _splashDone = false;
 
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: "Navo Study",
+      title: 'Navostudy',
       debugShowCheckedModeBanner: false,
-      initialBinding: AppBinding(),
-      enableLog: true,
-      defaultTransition: Transition.cupertino,
-      home: Stack(
-        fit: StackFit.expand,
-        children: [
-          const DashboardScreen(),
-          if (!_splashDone)
-            SplashScreen(
-              onFinished: () {
-                if (mounted) setState(() => _splashDone = true);
-              },
-            ),
-        ],
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: AppColor.primary,
+          primary: AppColor.primary,
+          secondary: AppColor.accent,
+          surface: Colors.white,
+        ),
+        scaffoldBackgroundColor: Colors.white,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.white,
+          surfaceTintColor: AppColor.surfaceTint,
+          foregroundColor: AppColor.textIndigo,
+          elevation: 0,
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColor.primaryDark,
+            foregroundColor: AppColor.onPrimary,
+          ),
+        ),
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            foregroundColor: AppColor.textIndigo,
+          ),
+        ),
       ),
+      initialBinding: AppBinding(),
+      home: const MainScreen(),
     );
   }
 }
