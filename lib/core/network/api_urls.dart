@@ -14,5 +14,11 @@ class ApiUrls {
   static const String beneftsList = "pages/benefts/";
   static const String categoryList = "pages/category/";
   static const String courseList = "pages/course/";
+  static const String wcnList = "pages/wcn/";
+
+  // Explore Our Courses
+  static const String exploreList = "pages/explore/";
+
+
 
 }
