@@ -1,4 +1,3 @@
-
 enum AuthRole {
   student,
   school,
